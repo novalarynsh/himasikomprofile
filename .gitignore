@@ -1,0 +1,51 @@
+# Dependencies & Build Artifacts
+/node_modules
+/vendor
+/public/build
+/public/hot
+/public/mix-manifest.json
+/public/storage
+/public/.user.ini
+
+# Environment & Secrets (NEVER commit real .env files)
+.env
+.env.*
+!.env.example
+
+# Runtime Storage, Cache & Logs
+/storage/*.key
+/storage/logs/*.log
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+
+# Database Dumps & Private Certificates
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite-journal
+*.pem
+!/database/certs/*.pem
+*.key
+*.crt
+*.bak
+
+# Testing & Static Analysis Caches
+.phpunit.result.cache
+.phpunit.cache
+/.codebase-memory
+
+# Local Development & Containers
+docker-compose.override.yml
+Homestead.json
+Homestead.yaml
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor & OS Files
+/.idea
+/.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
