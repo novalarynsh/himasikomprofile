@@ -163,22 +163,3 @@ X-API-Key: <PORTAL_API_KEY>
 | `/sitemap.xml` & `/robots.txt` | SEO Sitemap XML & Robots.txt Dinamis |
 
 ---
-
-## 🔒 Checklist Keamanan Sebelum Deploy / Push ke GitHub
-
-1. **Jangan pernah commit `.env`:** File `.gitignore` sudah dikonfigurasi menolak `.env`, `.env.*`, file log, cache runtime (`storage/framework/cache/data/*`), dump database (`*.sql`), dan kunci sertifikat (`*.pem`, `*.key`).
-2. **Produksi (`.env` di server):**
-   - Pastikan `APP_ENV=production` dan `APP_DEBUG=false`
-   - Pastikan `TELESCOPE_ENABLED=false`
-   - Isi `PORTAL_API_KEY` dengan string acak minimal 32 karakter (misal: `openssl rand -hex 32`).
-
-### Push Pertama ke GitHub
-
-```bash
-git init -b main
-git add .
-git status   # Pastikan .env dan file sensitif tidak muncul di daftar staged
-git commit -m "Initial clean release of HIMASIKOM Profile Website"
-git remote add origin <GITHUB_REPO_URL>
-git push -u origin main
-```
