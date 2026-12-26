@@ -18,7 +18,15 @@ class Handler extends ExceptionHandler
     public function register(): void
     {
         $this->reportable(function (Throwable $e) {
-            //
+            if (isset($_ENV['VERCEL']) || getenv('VERCEL')) {
+                error_log(sprintf(
+                    '[PROFILE_ERROR] %s: %s in %s:%d',
+                    get_class($e),
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine()
+                ));
+            }
         });
     }
 
